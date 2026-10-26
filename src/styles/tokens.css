@@ -1,0 +1,42 @@
+/*
+ * EIRWAY design tokens - the ONLY place where brand colours live.
+ * Provisional values. Replace them when the final palette is approved.
+ */
+:root {
+  /* Brand */
+  --eir-deep: #0d2b23; /* deep green: headers, footer, dark surfaces */
+  --eir-primary: #4c9a1f; /* primary green: decoration, icons, large elements */
+  --eir-accent: #f26a1b; /* accent orange: highlights, badges (use dark text on it) */
+
+  /* Interactive green. #4c9a1f with white text is only 3.5:1, so buttons and
+     links use this darker step (5.3:1 with white) to stay WCAG AA. */
+  --eir-primary-strong: #3b7a15;
+  --eir-primary-strong-hover: #2f6210;
+  --eir-primary-soft: #eaf4e2; /* tinted backgrounds */
+
+  /* Neutrals */
+  --eir-bg: #f7f7f5;
+  --eir-surface: #ffffff;
+  --eir-text: #111827;
+  --eir-text-muted: #5c6370; /* #6b7280 is 4.5:1 on the page background, this keeps a margin */
+  --eir-border: #e3e5e1;
+
+  /* On-colour text */
+  --eir-on-deep: #f7f7f5;
+  --eir-on-deep-muted: #b7c9c0;
+  --eir-on-primary: #ffffff;
+  --eir-on-accent: #111827;
+
+  /* Feedback */
+  --eir-danger: #b42318;
+  --eir-danger-soft: #fdecea;
+  --eir-success: #2f6210;
+  --eir-success-soft: #eaf4e2;
+  --eir-warning-soft: #fff1e6;
+
+  /* Shape and motion */
+  --eir-radius-sm: 0.5rem;
+  --eir-radius: 0.875rem;
+  --eir-radius-lg: 1.25rem;
+  --eir-focus: #1d4ed8;
+}

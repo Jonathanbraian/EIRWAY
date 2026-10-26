@@ -1,0 +1,436 @@
+{
+  "meta": {
+    "title": "EIRWAY - Seu caminho na Irlanda.",
+    "description": "A EIRWAY é uma plataforma independente que reúne orientação, ferramentas e comunidade para quem está chegando à Irlanda, no seu idioma."
+  },
+  "common": {
+    "skipToContent": "Ir para o conteúdo principal"
+  },
+  "nav": {
+    "features": "Recursos",
+    "membership": "Assinatura",
+    "about": "Sobre",
+    "contact": "Contato",
+    "openApp": "Abrir o app",
+    "menu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "mainLabel": "Navegação principal",
+    "homeLabel": "Página inicial da EIRWAY",
+    "appLabel": "Navegação do app",
+    "home": "Início",
+    "explore": "Explorar",
+    "journey": "Minha Jornada",
+    "ai": "IA",
+    "profile": "Perfil",
+    "account": "Minha conta"
+  },
+  "language": {
+    "label": "Idioma"
+  },
+  "footer": {
+    "tagline": "Seu caminho na Irlanda.",
+    "explore": "Explorar",
+    "exploreLabel": "Explorar a EIRWAY",
+    "legal": "Legal",
+    "legalLabel": "Informações legais",
+    "terms": "Termos de uso",
+    "privacy": "Política de privacidade",
+    "cookies": "Política de cookies",
+    "disclaimer": "A EIRWAY é uma empresa privada e não é um serviço do governo. Não oferecemos aconselhamento jurídico ou de imigração e não prometemos vistos, empregos ou qualquer resultado específico.",
+    "rights": "© {year}. Todos os direitos reservados."
+  },
+  "landing": {
+    "hero": {
+      "badge": "Em breve para quem está chegando à Irlanda",
+      "title": "Sua vida na Irlanda. Tudo em um só lugar.",
+      "subtitle": "Orientação, inglês, ferramentas de carreira e comunidade para os seus primeiros passos e para o que vem depois, no seu idioma.",
+      "cta": "Entrar na lista de espera",
+      "secondary": "Ver o que tem dentro"
+    },
+    "problem": {
+      "title": "Chegar a um novo país não deveria ser como resolver um quebra-cabeça sozinho.",
+      "items": {
+        "scattered": {
+          "title": "Informação espalhada",
+          "text": "Dicas úteis ficam em fóruns, grupos e sites diferentes, e é difícil saber em quem confiar."
+        },
+        "language": {
+          "title": "O idioma atrapalha",
+          "text": "A maioria dos guias presume que você já fala bem inglês, justamente quando você mais precisa de ajuda."
+        },
+        "trust": {
+          "title": "Muitas dúvidas",
+          "text": "Moradia, trabalho, serviços e o dia a dia geram perguntas que merecem respostas claras."
+        }
+      }
+    },
+    "solution": {
+      "title": "Um só lugar para os primeiros passos e o que vem depois.",
+      "text": "A EIRWAY reúne o essencial e adapta tudo à fase da sua jornada, para você gastar menos tempo procurando e mais tempo se adaptando.",
+      "points": {
+        "one": "Disponível em inglês, português e espanhol, com mais idiomas a caminho",
+        "two": "Organizada pela sua fase: planejando, chegando, se adaptando e crescendo",
+        "three": "Feita para estudantes, profissionais e todos que começam um novo capítulo"
+      }
+    },
+    "modules": {
+      "title": "Tudo o que você precisa, em módulos",
+      "intro": "Cada parte da EIRWAY cobre uma área da vida na Irlanda. Os módulos que você pode usar dependem da sua assinatura."
+    },
+    "how": {
+      "title": "Como funciona",
+      "steps": {
+        "join": {
+          "title": "Entre",
+          "text": "Crie sua conta e escolha o idioma em que você se sente mais à vontade."
+        },
+        "tell": {
+          "title": "Conte sobre você",
+          "text": "Compartilhe sua situação, seus objetivos e sua cidade para a EIRWAY focar no que importa para você."
+        },
+        "explore": {
+          "title": "Explore",
+          "text": "Use os módulos incluídos na sua assinatura no seu ritmo."
+        }
+      }
+    },
+    "cta": {
+      "title": "Seja um dos primeiros a saber",
+      "text": "Deixe seus dados e avisaremos quando a EIRWAY abrir. Não é preciso pagar nada para entrar na lista."
+    }
+  },
+  "modules": {
+    "life": {
+      "name": "Vida na Irlanda",
+      "description": "Guias práticos para o dia a dia.",
+      "long": "Guias práticos e fáceis de seguir sobre o dia a dia na Irlanda, escritos para quem acabou de chegar."
+    },
+    "ai": {
+      "name": "Eirway AI",
+      "description": "Um assistente para ajudar você a se orientar.",
+      "long": "Um assistente de IA que ajuda você a entender informações e se orientar. Ele não substitui aconselhamento profissional."
+    },
+    "career": {
+      "name": "Carreira",
+      "description": "Ferramentas para apresentar sua experiência.",
+      "long": "Ferramentas, como um criador de currículo, para apresentar suas habilidades e experiência com clareza."
+    },
+    "english": {
+      "name": "Inglês",
+      "description": "Pratique e melhore seu inglês.",
+      "long": "Recursos de aprendizado para praticar e melhorar seu inglês no seu ritmo."
+    },
+    "jobs": {
+      "name": "Vagas",
+      "description": "Veja anúncios de vagas.",
+      "long": "Um lugar para ver anúncios de vagas. A EIRWAY não garante emprego nem qualquer resultado de contratação."
+    },
+    "home": {
+      "name": "Moradia",
+      "description": "Informações sobre acomodação.",
+      "long": "Informações e dicas para procurar acomodação e entender como funciona o aluguel."
+    },
+    "events": {
+      "name": "Eventos",
+      "description": "Conheça pessoas e descubra o que fazer.",
+      "long": "Eventos e atividades para ajudar você a conhecer pessoas e a sua cidade."
+    }
+  },
+  "featuresPage": {
+    "title": "Recursos",
+    "intro": "A EIRWAY é organizada em módulos. Veja para que serve cada um.",
+    "note": "Os módulos estão sendo construídos passo a passo. Quais módulos você pode usar depende do seu plano de assinatura.",
+    "cta": "Ver assinatura"
+  },
+  "membershipPage": {
+    "title": "Assinatura",
+    "intro": "A EIRWAY é uma assinatura paga. Escolha o plano e a duração que combinam com você.",
+    "soonTitle": "As assinaturas chegam em breve",
+    "soonText": "Estamos preparando nossos planos. Deixe seus dados e avisaremos assim que abrirem.",
+    "soonFormTitle": "Receba um aviso",
+    "note": "Os preços incluem o plano e a duração indicados. A EIRWAY não promete vistos, empregos nem qualquer resultado específico."
+  },
+  "pricing": {
+    "durationLabel": "Duração da assinatura",
+    "months": "{count, plural, one {# mês} other {# meses}}",
+    "current": "Plano atual",
+    "unavailableDuration": "Indisponível para esta duração",
+    "noFeatures": "Os recursos serão listados em breve",
+    "limit": "até {count}",
+    "choose": "Escolher plano",
+    "getStarted": "Começar",
+    "paymentsSoon": "Os pagamentos online ainda não estão abertos. Avisaremos assim que você puder concluir sua assinatura.",
+    "paymentsError": "Não foi possível iniciar o pagamento. Tente novamente em instantes."
+  },
+  "aboutPage": {
+    "title": "Sobre a EIRWAY",
+    "intro": "A EIRWAY é uma plataforma independente criada para ajudar as pessoas a se adaptarem à vida na Irlanda.",
+    "mission": {
+      "title": "Nossa missão",
+      "text": "Tornar os primeiros passos e os anos seguintes mais claros, tranquilos e conectados, para quem chega à Irlanda de qualquer lugar do mundo."
+    },
+    "independent": {
+      "title": "Independente e privada",
+      "text": "A EIRWAY é uma empresa privada. Não fazemos parte do governo irlandês nem de qualquer órgão público, e não somos afiliados a eles."
+    },
+    "limits": {
+      "title": "O que não fazemos",
+      "text": "Não oferecemos aconselhamento jurídico ou de imigração e não prometemos vistos, empregos ou resultados específicos. Para decisões oficiais, consulte sempre as autoridades competentes ou um profissional qualificado."
+    }
+  },
+  "contactPage": {
+    "title": "Contato",
+    "intro": "Dúvidas, ideias ou propostas de parceria? Queremos ouvir você.",
+    "emailLabel": "Escreva para",
+    "responseNote": "Lemos todas as mensagens e respondemos assim que possível.",
+    "soonTitle": "Dados de contato em breve",
+    "soonText": "Enquanto isso, deixe seus dados na página inicial e entraremos em contato."
+  },
+  "legal": {
+    "placeholder": "Este documento é um marcador de posição e será publicado antes do lançamento.",
+    "terms": { "title": "Termos de uso" },
+    "privacy": { "title": "Política de privacidade" },
+    "cookies": { "title": "Política de cookies" }
+  },
+  "leadForm": {
+    "formLabel": "Entrar na lista de espera",
+    "name": "Nome",
+    "email": "E-mail",
+    "country": "País de origem",
+    "language": "Idioma preferido",
+    "userType": "Eu sou",
+    "journeyStage": "Minha fase",
+    "choose": "Escolha uma opção",
+    "honeypot": "Deixe este campo em branco",
+    "marketingConsent": "Quero receber novidades e ofertas da EIRWAY por e-mail. Posso retirar este consentimento a qualquer momento.",
+    "privacyNote": "Usaremos seus dados para entrar em contato sobre o lançamento da EIRWAY. Leia nossa <privacy>política de privacidade</privacy>.",
+    "submit": "Entrar na lista",
+    "submitting": "Enviando",
+    "successTitle": "Obrigado, você está na lista.",
+    "successText": "Entraremos em contato quando a EIRWAY abrir.",
+    "errors": {
+      "name": "Informe seu nome.",
+      "email": "Informe um e-mail válido.",
+      "rateLimited": "Muitas tentativas. Aguarde alguns minutos e tente novamente.",
+      "unavailable": "Não foi possível enviar seus dados. Tente novamente em instantes."
+    }
+  },
+  "userTypes": {
+    "language_student": "Estudante de escola de idiomas",
+    "university_student": "Estudante universitário",
+    "worker": "Profissional ou trabalhador",
+    "other": "Outra situação"
+  },
+  "journeyStages": {
+    "planning": "Planejando a mudança",
+    "arriving": "Acabei de chegar",
+    "settling_in": "Me adaptando",
+    "working_learning": "Trabalhando e aprendendo",
+    "growing": "Crescendo por aqui"
+  },
+  "goals": {
+    "accommodation": "Encontrar moradia",
+    "english": "Melhorar meu inglês",
+    "work": "Procurar trabalho",
+    "study": "Escolher um curso",
+    "friends": "Conhecer pessoas",
+    "services": "Entender os serviços locais",
+    "banking": "Cuidar das finanças do dia a dia",
+    "career": "Preparar meu currículo",
+    "explore": "Explorar a Irlanda"
+  },
+  "errors": {
+    "notFoundTitle": "Página não encontrada",
+    "notFoundText": "A página que você procura não existe ou foi movida.",
+    "backHome": "Voltar à página inicial",
+    "genericTitle": "Algo deu errado",
+    "genericText": "Não foi possível carregar esta página. Tente novamente.",
+    "retry": "Tentar novamente",
+    "notConfigured": "A conexão com o serviço ainda não foi configurada. Entrar e criar conta estão indisponíveis."
+  },
+  "welcome": {
+    "title": "Boas-vindas à EIRWAY",
+    "subtitle": "Escolha o idioma que você quer usar.",
+    "choose": "Idioma",
+    "suggested": "Sugerido para você",
+    "continue": "Continuar",
+    "haveAccount": "Já tem uma conta?",
+    "login": "Entrar"
+  },
+  "auth": {
+    "email": "E-mail",
+    "password": "Senha",
+    "passwordHint": "Pelo menos 8 caracteres.",
+    "fullName": "Nome completo",
+    "login": {
+      "title": "Entrar",
+      "subtitle": "Que bom ver você de novo.",
+      "submit": "Entrar",
+      "forgot": "Esqueceu a senha?",
+      "noAccount": "Novo na EIRWAY?",
+      "createAccount": "Criar conta"
+    },
+    "register": {
+      "title": "Crie sua conta",
+      "subtitle": "Leva só um minuto.",
+      "terms": "Aceito os <terms>termos de uso</terms> e a <privacy>política de privacidade</privacy>.",
+      "marketing": "Quero receber novidades e ofertas da EIRWAY por e-mail. Posso retirar este consentimento a qualquer momento.",
+      "submit": "Criar conta",
+      "haveAccount": "Já tem uma conta?",
+      "login": "Entrar"
+    },
+    "forgot": {
+      "title": "Redefinir senha",
+      "subtitle": "Informe seu e-mail e enviaremos um link.",
+      "submit": "Enviar link",
+      "sent": "Se existir uma conta com este e-mail, um link de redefinição está a caminho. Verifique sua caixa de entrada."
+    },
+    "reset": {
+      "title": "Escolha uma nova senha",
+      "subtitle": "Informe a nova senha da sua conta.",
+      "newPassword": "Nova senha",
+      "submit": "Salvar senha"
+    },
+    "verify": {
+      "title": "Verifique sua caixa de entrada",
+      "text": "Enviamos um link de confirmação para {email}. Abra-o para ativar sua conta.",
+      "resend": "Enviar o e-mail novamente",
+      "resent": "Pronto. Um novo e-mail de confirmação está a caminho.",
+      "toLogin": "Voltar para entrar"
+    },
+    "errors": {
+      "invalidCredentials": "E-mail ou senha incorretos.",
+      "emailNotConfirmed": "Confirme seu e-mail primeiro. Procure o link na sua caixa de entrada.",
+      "alreadyRegistered": "Já existe uma conta com este e-mail. Tente entrar.",
+      "weakPassword": "Esta senha é muito fraca. Escolha uma mais forte.",
+      "rateLimited": "Muitas tentativas. Aguarde alguns minutos e tente novamente.",
+      "generic": "Algo deu errado. Tente novamente.",
+      "invalidLink": "Este link não é válido ou expirou. Tente novamente.",
+      "name": "Informe seu nome.",
+      "email": "Informe um e-mail válido.",
+      "passwordShort": "Use pelo menos 8 caracteres.",
+      "terms": "Você precisa aceitar os termos para continuar."
+    }
+  },
+  "onboarding": {
+    "pageTitle": "Configure seu perfil",
+    "progress": "Etapa {current} de {total}",
+    "progressLabel": "Progresso da configuração",
+    "back": "Voltar",
+    "next": "Próximo",
+    "skip": "Pular",
+    "finish": "Concluir",
+    "chooseOne": "Escolha uma opção para continuar.",
+    "saveError": "Não foi possível salvar suas respostas. Tente novamente.",
+    "language": {
+      "title": "Qual idioma você prefere?",
+      "hint": "Você pode mudar a qualquer momento na sua conta."
+    },
+    "userType": {
+      "title": "O que descreve melhor você?",
+      "hint": "Isso nos ajuda a mostrar o que é mais útil para você."
+    },
+    "journeyStage": {
+      "title": "Em que fase da jornada você está?",
+      "hint": "Escolha a fase que combina com você hoje."
+    },
+    "goals": {
+      "title": "Com o que você gostaria de ajuda?",
+      "hint": "Escolha quantas quiser ou pule esta etapa."
+    },
+    "city": {
+      "title": "Em que lugar da Irlanda você está ou vai estar?",
+      "hint": "Opcional. Você pode pular esta etapa.",
+      "label": "Cidade",
+      "help": "Comece a digitar ou escolha uma sugestão."
+    }
+  },
+  "paywall": {
+    "title": "Escolha sua assinatura",
+    "subtitle": "A EIRWAY é uma assinatura paga. Escolha o plano e a duração que combinam com você para liberar o app.",
+    "soonTitle": "As assinaturas abrem em breve",
+    "soonText": "Estamos preparando nossos planos. Avisaremos por e-mail assim que você puder assinar.",
+    "goAccount": "Ir para minha conta",
+    "note": "A EIRWAY não promete vistos, empregos nem qualquer resultado específico."
+  },
+  "dashboard": {
+    "title": "Início",
+    "welcome": "Boas-vindas à EIRWAY",
+    "welcomeName": "Boas-vindas, {name}",
+    "subtitle": "Veja um resumo da sua assinatura e dos módulos.",
+    "membership": "Sua assinatura",
+    "validUntil": "Válida até {date}",
+    "modules": "Módulos",
+    "seeAll": "Ver todos"
+  },
+  "membershipStatus": {
+    "pending_payment": "Pagamento pendente",
+    "active": "Ativa",
+    "expiring_soon": "Vence em breve",
+    "expired": "Expirada",
+    "cancelled": "Cancelada",
+    "payment_failed": "Falha no pagamento",
+    "refunded": "Reembolsada"
+  },
+  "moduleState": {
+    "locked": "Bloqueado",
+    "soon": "Em breve",
+    "lockedText": "Não incluído no seu plano atual.",
+    "upgrade": "Ver planos"
+  },
+  "explore": {
+    "title": "Explorar",
+    "subtitle": "Todos os módulos em um só lugar."
+  },
+  "journey": {
+    "title": "Minha Jornada",
+    "subtitle": "Sua fase e seus objetivos.",
+    "stagesLabel": "Fases da jornada",
+    "youAreHere": "Você está aqui",
+    "goals": "Seus objetivos",
+    "soonTitle": "Sua lista personalizada chega em breve",
+    "soonText": "Estamos criando passos sob medida para cada fase da sua jornada."
+  },
+  "aiPage": {
+    "title": "Eirway AI",
+    "soonTitle": "A Eirway AI chega em breve",
+    "soonText": "Seu plano inclui o assistente. Avisaremos assim que ele estiver pronto.",
+    "lockedTitle": "Não incluído no seu plano",
+    "lockedText": "O assistente está disponível nos planos que o incluem.",
+    "upgrade": "Ver planos",
+    "disclaimer": "A Eirway AI dará apenas informações gerais. Ela não substitui aconselhamento jurídico, de imigração ou de outro profissional."
+  },
+  "account": {
+    "title": "Minha conta",
+    "saved": "Salvo.",
+    "saveError": "Não foi possível salvar as alterações. Tente novamente.",
+    "save": "Salvar alterações",
+    "signOut": "Sair",
+    "profileMissing": "Não foi possível carregar seu perfil. Recarregue a página.",
+    "membership": {
+      "title": "Assinatura",
+      "validUntil": "Válida até {date}",
+      "change": "Ver planos",
+      "none": "Você não tem uma assinatura ativa.",
+      "choose": "Escolher uma assinatura"
+    },
+    "profile": {
+      "title": "Perfil",
+      "fullName": "Nome completo",
+      "country": "País de origem",
+      "city": "Cidade na Irlanda",
+      "userType": "Eu sou",
+      "journeyStage": "Minha fase",
+      "choose": "Escolha uma opção"
+    },
+    "language": {
+      "title": "Idioma",
+      "label": "Idioma do app",
+      "hint": "A mudança é salva no seu perfil."
+    },
+    "consents": {
+      "title": "Consentimentos",
+      "marketing": "Quero receber novidades e ofertas da EIRWAY por e-mail."
+    }
+  }
+}

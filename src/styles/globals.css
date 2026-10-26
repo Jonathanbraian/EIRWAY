@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --color-deep: var(--eir-deep);
+  --color-brand: var(--eir-primary);
+  --color-action: var(--eir-primary-strong);
+  --color-action-hover: var(--eir-primary-strong-hover);
+  --color-soft: var(--eir-primary-soft);
+  --color-accent: var(--eir-accent);
+  --color-page: var(--eir-bg);
+  --color-surface: var(--eir-surface);
+  --color-ink: var(--eir-text);
+  --color-muted: var(--eir-text-muted);
+  --color-line: var(--eir-border);
+  --color-on-deep: var(--eir-on-deep);
+  --color-on-deep-muted: var(--eir-on-deep-muted);
+  --color-on-action: var(--eir-on-primary);
+  --color-on-accent: var(--eir-on-accent);
+  --color-danger: var(--eir-danger);
+  --color-danger-soft: var(--eir-danger-soft);
+  --color-success: var(--eir-success);
+  --color-success-soft: var(--eir-success-soft);
+  --color-warning-soft: var(--eir-warning-soft);
+  --radius-sm: var(--eir-radius-sm);
+  --radius-md: var(--eir-radius);
+  --radius-lg: var(--eir-radius-lg);
+  --font-sans: var(--font-inter), var(--font-noto), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-noto), system-ui, sans-serif;
+}
+
+html {
+  background: var(--eir-bg);
+  color: var(--eir-text);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--eir-focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: var(--eir-radius-sm);
+  background: var(--eir-surface);
+  color: var(--eir-text);
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* Honeypot field: off-screen, not display:none (some bots skip those). */
+.hp-field {
+  position: absolute;
+  inset-inline-start: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@keyframes eir-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes eir-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+.eir-spinner {
+  animation: eir-spin 0.8s linear infinite;
+}
+.eir-skeleton {
+  background: var(--eir-border);
+  border-radius: var(--eir-radius-sm);
+  animation: eir-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Safe area for the installed PWA bottom navigation */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
