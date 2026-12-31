@@ -33,7 +33,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0d2b23",
+  themeColor: "#01291C",
   width: "device-width",
   initialScale: 1,
 };
@@ -47,7 +47,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t("description"),
     applicationName: "EIRWAY",
     manifest: "/manifest.webmanifest",
-    icons: { icon: "/icons/icon.svg", apple: "/icons/apple-touch-icon.png" },
+    icons: {
+      icon: [{ url: "/icons/favicon.ico", sizes: "any" }, { url: "/icons/favicon-32.png", type: "image/png", sizes: "32x32" }],
+      apple: "/icons/apple-touch-icon.png",
+    },
     appleWebApp: { capable: true, title: "EIRWAY", statusBarStyle: "default" },
   };
 }

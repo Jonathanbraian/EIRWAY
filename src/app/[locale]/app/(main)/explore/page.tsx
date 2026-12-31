@@ -25,7 +25,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
       </div>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {MODULES.map((m) => (
-          <ModuleCard key={m.key} moduleKey={m.key} icon={m.icon} state={hasFeatureIn(entitlements, m.feature) ? "soon" : "locked"} />
+          <ModuleCard key={m.key} moduleKey={m.key} state={hasFeatureIn(entitlements, m.feature) ? "soon" : "locked"} />
         ))}
       </ul>
     </div>

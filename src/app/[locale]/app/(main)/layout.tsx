@@ -18,7 +18,12 @@ export default async function MainLayout({ children, params }: { children: React
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-3 px-4">
           <Link href="/app">
-            <Logo />
+            <span className="sm:hidden">
+              <Logo symbol />
+            </span>
+            <span className="hidden sm:block">
+              <Logo />
+            </span>
           </Link>
           <TopNav restricted={restricted} />
           <LanguageSwitcher />

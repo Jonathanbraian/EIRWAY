@@ -4,6 +4,7 @@ import { buildMetadata } from "@/lib/metadata";
 import type { Locale } from "@/i18n/config";
 import { MODULES } from "@/lib/modules";
 import { Icon } from "@/components/icons";
+import { ModuleImage } from "@/components/ModuleImage";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Container";
 import { LeadForm } from "@/components/site/LeadForm";
@@ -45,8 +46,10 @@ function Landing() {
           </div>
           <ul className="grid grid-cols-2 gap-3" aria-label={t("modules.title")}>
             {MODULES.slice(0, 6).map((m) => (
-              <li key={m.key} className="flex items-center gap-3 rounded-md bg-white/10 p-4">
-                <Icon name={m.icon} className="size-6 shrink-0 text-accent" />
+              <li key={m.key} className="flex items-center gap-3 rounded-md bg-white/10 p-3">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-surface">
+                  <ModuleImage moduleKey={m.key} className="size-8" />
+                </span>
                 <span className="font-semibold">{tMod(`${m.key}.name`)}</span>
               </li>
             ))}
@@ -92,9 +95,7 @@ function Landing() {
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {MODULES.map((m) => (
               <li key={m.key} className="rounded-lg border border-line bg-surface p-6">
-                <span className="mb-4 flex size-11 items-center justify-center rounded-md bg-soft text-action">
-                  <Icon name={m.icon} />
-                </span>
+                <ModuleImage moduleKey={m.key} className="mb-4 size-14" />
                 <h3 className="text-lg font-bold">{tMod(`${m.key}.name`)}</h3>
                 <p className="mt-2 text-muted">{tMod(`${m.key}.description`)}</p>
               </li>

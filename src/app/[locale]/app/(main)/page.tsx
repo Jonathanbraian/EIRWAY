@@ -7,6 +7,7 @@ import { MODULES } from "@/lib/modules";
 import { localized } from "@/i18n/config";
 import { buildMetadata } from "@/lib/metadata";
 import { ModuleCard } from "@/components/app/ModuleCard";
+import { JourneyMark } from "@/components/ModuleImage";
 import { Badge } from "@/components/ui/Feedback";
 import { Link } from "@/i18n/navigation";
 
@@ -28,9 +29,12 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
 
   return (
     <div className="space-y-8">
-      <div>
+      <div className="flex items-center gap-4">
+        <JourneyMark className="size-12 shrink-0" />
+        <div>
         <h1 className="text-3xl font-extrabold">{firstName ? t("welcomeName", { name: firstName }) : t("welcome")}</h1>
         <p className="mt-2 text-muted">{t("subtitle")}</p>
+        </div>
       </div>
 
       <section aria-labelledby="membership-heading" className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-deep p-5 text-on-deep">
@@ -55,7 +59,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
         </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {MODULES.map((m) => (
-            <ModuleCard key={m.key} moduleKey={m.key} icon={m.icon} state={hasFeatureIn(entitlements, m.feature) ? "soon" : "locked"} />
+            <ModuleCard key={m.key} moduleKey={m.key} state={hasFeatureIn(entitlements, m.feature) ? "soon" : "locked"} />
           ))}
         </ul>
       </section>

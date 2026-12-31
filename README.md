@@ -55,15 +55,17 @@ Insert a row in `user_roles` for your user id with role `super_admin` (the admin
 - **No hardcoded UI text**: everything comes from `src/messages/*.json`.
 - **Editorial content (future)**: one row per locale with a `locale` text column. Short labels of
   configuration entities (plans, features) use a jsonb column keyed by locale.
-- **Colours**: only in `src/styles/tokens.css`. The button green is `#3b7a15` (5.3:1 with white);
-  brand green `#4c9a1f` is only 3.5:1, so it is used for decoration.
+- **Colours**: only in `src/styles/tokens.css` (approved palette, taken from the logo). Buttons and links use
+  `--eir-primary-strong` (5.3:1 with white); the brand green is only 3.9:1 on white, so it is for decoration.
+  Orange is used with dark text, or `--eir-accent-strong` when orange text is needed.
 - **Access control**: `hasFeature(userId, code)` in `src/lib/membership.ts` (mirrored in SQL by
   `public.has_feature`). Module-to-feature mapping is in `src/lib/modules.ts`.
 - **Payments hook (Phase 2)**: implement `PaymentProvider` (`src/lib/payments/provider.ts`), select it in
   `src/lib/payments/index.ts`, and finish `src/app/api/webhooks/payments/route.ts` to write subscriptions
   with the service role.
-- **Logo/icons**: placeholders. Replace `public/icons/icon.svg`, `src/components/Logo.tsx`, then
-  re-run `node scripts/make-icons.mjs` (needs Playwright).
+- **Brand assets**: PNGs in `public/brand/` (provisional until the designer's SVGs arrive). After replacing
+  `wordmark.png` or `app-icon-1024.png`, run `node scripts/make-brand-assets.mjs` to regenerate
+  `wordmark-light.png` (for dark surfaces) and the PWA icons / favicon in `public/icons/`.
 
 ## Deploy (Netlify)
 

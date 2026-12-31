@@ -4,6 +4,7 @@ import { requireMember } from "@/lib/access";
 import { JOURNEY_STAGES } from "@/lib/types";
 import { buildMetadata } from "@/lib/metadata";
 import { Icon } from "@/components/icons";
+import { JourneyMark } from "@/components/ModuleImage";
 import { Badge, EmptyState } from "@/components/ui/Feedback";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -23,9 +24,12 @@ export default async function JourneyPage({ params }: { params: Promise<{ locale
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-extrabold">{t("title")}</h1>
-        <p className="mt-2 text-muted">{t("subtitle")}</p>
+      <div className="flex items-center gap-4">
+        <JourneyMark className="size-12 shrink-0" />
+        <div>
+          <h1 className="text-3xl font-extrabold">{t("title")}</h1>
+          <p className="mt-2 text-muted">{t("subtitle")}</p>
+        </div>
       </div>
 
       <ol aria-label={t("stagesLabel")} className="space-y-3">

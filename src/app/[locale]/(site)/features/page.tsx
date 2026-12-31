@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { buildMetadata } from "@/lib/metadata";
 import type { Locale } from "@/i18n/config";
 import { MODULES } from "@/lib/modules";
-import { Icon } from "@/components/icons";
+import { ModuleImage } from "@/components/ModuleImage";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Container";
 
@@ -30,9 +30,7 @@ function Features() {
         <ul className="mt-10 grid gap-5 md:grid-cols-2">
           {MODULES.map((m) => (
             <li key={m.key} className="flex gap-4 rounded-lg border border-line bg-surface p-6">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-md bg-soft text-action">
-                <Icon name={m.icon} />
-              </span>
+              <ModuleImage moduleKey={m.key} className="size-14 shrink-0" />
               <div>
                 <h2 className="text-xl font-bold">{tMod(`${m.key}.name`)}</h2>
                 <p className="mt-2 text-muted">{tMod(`${m.key}.long`)}</p>

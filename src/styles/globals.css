@@ -8,6 +8,7 @@
   --color-action-hover: var(--eir-primary-strong-hover);
   --color-soft: var(--eir-primary-soft);
   --color-accent: var(--eir-accent);
+  --color-accent-strong: var(--eir-accent-strong);
   --color-page: var(--eir-bg);
   --color-surface: var(--eir-surface);
   --color-ink: var(--eir-text);
