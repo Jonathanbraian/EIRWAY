@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { LanguageSwitcher } from "../LanguageSwitcher";
 import { NexyssCredit } from "../NexyssCredit";
+import { SocialLinks } from "../SocialLinks";
 
 export function SiteFooter() {
   const t = useTranslations("footer");
@@ -16,6 +17,7 @@ export function SiteFooter() {
           <div className="space-y-4">
             {/* The tagline is part of the logo image. */}
             <Image src="/brand/logo-full-light.png" alt={t("logoAlt")} width={1079} height={886} className="h-auto w-[130px] sm:w-[150px]" />
+            <SocialLinks tone="dark" />
             <LanguageSwitcher onDark />
           </div>
           <nav aria-label={t("exploreLabel")}>

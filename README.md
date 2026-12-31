@@ -34,6 +34,7 @@ Run the files in `supabase/migrations` in order, in the Supabase SQL editor:
 2. `0002_functions_triggers.sql` - profile trigger, `is_admin()`, `has_feature()`, `redeem_licence_code()`
 3. `0003_rls_policies.sql` - RLS on every table
 4. `0004_seed.sql` - 3 plans x 4 durations (price 0, inactive) and the feature catalogue
+5. `0005_feedback.sql` - customer feedback table, RLS and the public view `feedback_public`
 
 Then in Supabase > Authentication: set **Site URL** to `NEXT_PUBLIC_SITE_URL` and add
 `<site url>/auth/callback` to **Redirect URLs** (also `http://localhost:3000/auth/callback` for dev).
@@ -43,6 +44,12 @@ Keep "Confirm email" enabled.
 Plans stay hidden until configured (see the commented example at the end of `0004_seed.sql`):
 set prices, `active = true` on plans and prices, and add `plan_features` rows. The paywall and
 `/membership` page update automatically (5 minute cache on the public page).
+
+### Approving customer feedback
+New feedback arrives with `approved = false` and is not shown. In Supabase > Table Editor > `feedback`, open the row,
+check the text and set `approved` to true (`approved_at` is filled automatically). It then appears in the
+"What people say" section within 5 minutes, only if the author ticked `publish_consent`. The email is never exposed.
+The section is hidden while there is no approved feedback.
 
 ### First admin
 Insert a row in `user_roles` for your user id with role `super_admin` (the admin UI is a later phase).

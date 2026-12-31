@@ -10,6 +10,8 @@ import { TightStops } from "@/components/TightStops";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Container";
 import { LeadForm } from "@/components/site/LeadForm";
+import { FeedbackForm } from "@/components/site/FeedbackForm";
+import { Testimonials } from "@/components/site/Testimonials";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
@@ -17,13 +19,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return buildMetadata({ locale, path: "/", title: t("title"), description: t("description") });
 }
 
+// Approved feedback is read from the database and refreshed every 5 minutes.
+export const revalidate = 300;
+
 export default async function LandingPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
-  return <Landing />;
+  return <Landing testimonials={<Testimonials locale={locale} />} />;
 }
 
-function Landing() {
+function Landing({ testimonials }: { testimonials: React.ReactNode }) {
+  const tFb = useTranslations("feedback");
   const t = useTranslations("landing");
   const tMod = useTranslations("modules");
   const problems = ["scattered", "language", "trust"] as const;
@@ -134,6 +140,22 @@ function Landing() {
               </li>
             ))}
           </ol>
+        </Container>
+      </Section>
+
+      {testimonials}
+
+      <Section>
+        <Container>
+          <div className="grid gap-8 rounded-[2rem] bg-deep p-6 text-on-deep sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
+            <div className="space-y-4 lg:pt-4">
+              <h2 className="text-3xl font-extrabold">{tFb("title")}</h2>
+              <p className="text-lg text-on-deep-muted">{tFb("subtitle")}</p>
+            </div>
+            <div className="rounded-lg bg-surface p-5 text-ink sm:p-8">
+              <FeedbackForm />
+            </div>
+          </div>
         </Container>
       </Section>
 

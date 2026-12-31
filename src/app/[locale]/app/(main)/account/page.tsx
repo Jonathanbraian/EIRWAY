@@ -5,6 +5,7 @@ import { getEntitlements } from "@/lib/membership";
 import { buildMetadata } from "@/lib/metadata";
 import pkg from "../../../../../../package.json";
 import { NexyssCredit } from "@/components/NexyssCredit";
+import { SocialLinks } from "@/components/SocialLinks";
 import { ConsentForm, LanguageForm, ProfileForm, SignOutButton } from "@/components/app/AccountForms";
 import { ButtonLink } from "@/components/ui/Button";
 import { Alert, Badge } from "@/components/ui/Feedback";
@@ -86,6 +87,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
       <footer className="space-y-1 pt-4 text-center text-[13px] text-muted">
         <p translate="no">EIRWAY v{pkg.version}</p>
         <NexyssCredit tone="light" />
+        <SocialLinks tone="light" className="justify-center pt-3" />
       </footer>
     </div>
   );

@@ -442,5 +442,42 @@
   },
   "credit": {
     "developedBy": "Desenvolvido por"
+  },
+  "social": {
+    "instagram": "EIRWAY no Instagram",
+    "facebook": "EIRWAY no Facebook"
+  },
+  "feedback": {
+    "title": "Conte o que você pensa",
+    "subtitle": "Sua experiência nos ajuda a melhorar a EIRWAY para todos que chegam à Irlanda. Leva menos de um minuto.",
+    "formLabel": "Envie seu comentário",
+    "firstName": "Primeiro nome",
+    "country": "País de origem",
+    "userType": "Eu sou",
+    "choose": "Escolha uma opção",
+    "rating": "Sua avaliação",
+    "ratingOption": "{rating} de 5",
+    "message": "Seu comentário",
+    "messageHint": "Entre 10 e 1000 caracteres.",
+    "email": "E-mail (opcional)",
+    "emailHint": "Nunca é mostrado no site.",
+    "consent": "Autorizo a EIRWAY a mostrar meu primeiro nome, país e comentário no site.",
+    "honeypot": "Deixe este campo em branco",
+    "submit": "Enviar comentário",
+    "submitting": "Enviando",
+    "successTitle": "Obrigado!",
+    "successText": "Sua opinião nos ajuda a melhorar.",
+    "errors": {
+      "name": "Informe seu primeiro nome.",
+      "rating": "Escolha uma avaliação de 1 a 5.",
+      "message": "Escreva pelo menos 10 caracteres.",
+      "email": "Informe um e-mail válido.",
+      "rateLimited": "Muitas tentativas. Aguarde alguns minutos e tente novamente.",
+      "unavailable": "Não foi possível enviar seu comentário. Tente novamente em instantes."
+    }
+  },
+  "testimonials": {
+    "title": "O que as pessoas dizem sobre a EIRWAY",
+    "ratingLabel": "{rating} de 5"
   }
 }
