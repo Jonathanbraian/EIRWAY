@@ -1,6 +1,6 @@
 // Generates derived brand assets from the files in public/brand and the app icon.
 // Run: node scripts/make-brand-assets.mjs   (needs `sharp`, installed with Next.js)
-//  - public/brand/wordmark-light.png: wordmark for dark surfaces ("EIR" in light, "WAY" unchanged)
+//  - public/brand/*-light.png: wordmark, symbol and logos for dark surfaces (deep green becomes light)
 //  - public/icons/*: PWA icons, maskable icon, apple touch icon and favicon
 import sharp from "sharp";
 import { writeFileSync } from "node:fs";
@@ -11,35 +11,51 @@ const icons = (f) => new URL(`../public/icons/${f}`, import.meta.url).pathname;
 // Must match --eir-bg in src/styles/tokens.css
 const LIGHT = { r: 0xf7, g: 0xf7, b: 0xf5 };
 
-// ---- wordmark-light.png -----------------------------------------------------------------
-// "EIR" occupies the left part of the image, "WAY" the right part, with a clear gap between.
-{
-  const { data, info } = await sharp(brand("wordmark.png")).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const { width, height, channels } = info;
-  // Find the gap: the widest run of fully transparent columns in the middle third.
-  const colHasInk = (x) => {
-    for (let y = 0; y < height; y++) if (data[(y * width + x) * channels + 3] > 8) return true;
-    return false;
-  };
-  let split = -1;
-  for (let x = Math.floor(width * 0.3); x < Math.floor(width * 0.6); x++) {
-    if (!colHasInk(x)) {
-      split = x;
-      break;
-    }
+// ---- light variants for dark green surfaces ----------------------------------------------
+// The deep green (#01291C: "EIR", the "e", the tagline) becomes the light colour; green, orange and the
+// clover are kept. Anti-aliased edge pixels are a mix of the deep green and a neighbouring colour, so each
+// pixel is decomposed as  p = t * DEEP + (1 - t) * X  (X = the closest other brand colour) and rebuilt as
+//  t * LIGHT + (1 - t) * X.  This leaves no dark outline. Alpha is untouched.
+const DEEP = [0x01, 0x29, 0x1c];
+const OTHERS = [
+  [0x47, 0x92, 0x01], // brand green
+  [0xfd, 0x63, 0x00], // brand orange
+  [0xff, 0xff, 0xff], // white / very light pixels
+];
+const LIGHT_RGB = [LIGHT.r, LIGHT.g, LIGHT.b];
+
+function lightenPixel(p) {
+  let best = { err: Infinity, t: 0, x: OTHERS[0] };
+  for (const x of OTHERS) {
+    const d = DEEP.map((v, i) => v - x[i]);
+    const q = p.map((v, i) => v - x[i]);
+    const dd = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+    const t = Math.min(1, Math.max(0, (q[0] * d[0] + q[1] * d[1] + q[2] * d[2]) / dd));
+    const err = q.reduce((sum, v, i) => sum + (v - t * d[i]) ** 2, 0);
+    if (err < best.err) best = { err, t, x };
   }
-  if (split < 0) throw new Error("Could not find the gap between EIR and WAY");
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < split; x++) {
-      const i = (y * width + x) * channels;
-      data[i] = LIGHT.r;
-      data[i + 1] = LIGHT.g;
-      data[i + 2] = LIGHT.b;
-    }
-  }
-  await sharp(data, { raw: { width, height, channels } }).png().toFile(brand("wordmark-light.png"));
-  console.log(`wordmark-light.png (split at x=${split})`);
+  // Pixels that are only a slightly darker shade of green/orange (e.g. clover shading) are left alone.
+  if (best.t < 0.2) return p;
+  return LIGHT_RGB.map((l, i) => Math.round(best.t * l + (1 - best.t) * best.x[i]));
 }
+
+async function makeLight(from, to) {
+  const { data, info } = await sharp(brand(from)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0; i < data.length; i += info.channels) {
+    if (data[i + 3] === 0) continue;
+    const [r, g, b] = lightenPixel([data[i], data[i + 1], data[i + 2]]);
+    data[i] = r;
+    data[i + 1] = g;
+    data[i + 2] = b;
+  }
+  await sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } }).png().toFile(brand(to));
+  console.log(to);
+}
+
+await makeLight("wordmark.png", "wordmark-light.png");
+await makeLight("symbol.png", "symbol-light.png");
+await makeLight("logo-horizontal.png", "logo-horizontal-light.png");
+await makeLight("logo-full.png", "logo-full-light.png");
 
 // ---- PWA icons --------------------------------------------------------------------------
 const source = brand("app-icon-1024.png");

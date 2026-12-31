@@ -113,3 +113,9 @@ h3 {
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom);
 }
+
+/* Plus Jakarta Sans has a wide left side bearing on the full stop, which reads as "Ireland ." in large
+   headings. <TightStops> wraps each full stop in .stop to pull it back towards the previous letter. */
+.stop {
+  margin-inline-start: -0.1em;
+}

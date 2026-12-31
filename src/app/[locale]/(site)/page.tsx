@@ -1,10 +1,12 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { buildMetadata } from "@/lib/metadata";
 import type { Locale } from "@/i18n/config";
 import { MODULES } from "@/lib/modules";
 import { Icon } from "@/components/icons";
 import { ModuleImage } from "@/components/ModuleImage";
+import { TightStops } from "@/components/TightStops";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Container";
 import { LeadForm } from "@/components/site/LeadForm";
@@ -30,21 +32,33 @@ function Landing() {
   return (
     <>
       <section className="bg-deep text-on-deep">
-        <Container className="grid gap-10 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-          <div className="space-y-6">
-            <p className="inline-block rounded-full bg-accent px-3 py-1 text-sm font-bold text-on-accent">{t("hero.badge")}</p>
-            <h1 className="text-4xl font-extrabold sm:text-5xl">{t("hero.title")}</h1>
-            <p className="max-w-xl text-lg text-on-deep-muted">{t("hero.subtitle")}</p>
-            <div className="flex flex-wrap gap-3">
-              <ButtonLink href="#join" variant="onDark">
-                {t("hero.cta")}
-              </ButtonLink>
-              <ButtonLink href="/features" variant="ghost" className="!text-on-deep hover:!bg-white/10">
-                {t("hero.secondary")}
-              </ButtonLink>
+        <Container className="py-12 sm:py-20">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+            <Image
+              src="/brand/symbol-light.png"
+              alt=""
+              width={757}
+              height={598}
+              priority
+              className="order-first h-auto w-28 sm:w-36 lg:order-last lg:mx-auto lg:w-full lg:max-w-md"
+            />
+            <div className="space-y-6">
+              <p className="inline-block rounded-full bg-accent px-3 py-1 text-sm font-bold text-on-accent">{t("hero.badge")}</p>
+              <h1 className="text-4xl font-extrabold sm:text-5xl">
+                <TightStops>{t("hero.title")}</TightStops>
+              </h1>
+              <p className="max-w-xl text-lg text-on-deep-muted">{t("hero.subtitle")}</p>
+              <div className="flex flex-wrap gap-3">
+                <ButtonLink href="#join" variant="onDark">
+                  {t("hero.cta")}
+                </ButtonLink>
+                <ButtonLink href="/features" variant="ghost" className="!text-on-deep hover:!bg-white/10">
+                  {t("hero.secondary")}
+                </ButtonLink>
+              </div>
             </div>
           </div>
-          <ul className="grid grid-cols-2 gap-3" aria-label={t("modules.title")}>
+          <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" aria-label={t("modules.title")}>
             {MODULES.slice(0, 6).map((m) => (
               <li key={m.key} className="flex items-center gap-3 rounded-md bg-white/10 p-3">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-surface">
@@ -59,7 +73,9 @@ function Landing() {
 
       <Section>
         <Container>
-          <h2 className="max-w-2xl text-3xl font-extrabold">{t("problem.title")}</h2>
+          <h2 className="max-w-2xl text-3xl font-extrabold">
+            <TightStops>{t("problem.title")}</TightStops>
+          </h2>
           <ul className="mt-8 grid gap-5 md:grid-cols-3">
             {problems.map((k) => (
               <li key={k} className="rounded-lg border border-line bg-surface p-6">
@@ -74,7 +90,9 @@ function Landing() {
       <Section tone="white">
         <Container className="grid gap-8 lg:grid-cols-2 lg:items-center">
           <div>
-            <h2 className="text-3xl font-extrabold">{t("solution.title")}</h2>
+            <h2 className="text-3xl font-extrabold">
+              <TightStops>{t("solution.title")}</TightStops>
+            </h2>
             <p className="mt-4 text-lg text-muted">{t("solution.text")}</p>
           </div>
           <ul className="space-y-3">
