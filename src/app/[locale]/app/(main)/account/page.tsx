@@ -3,6 +3,8 @@ import { LOCALES, localized, type Locale } from "@/i18n/config";
 import { requireUser } from "@/lib/access";
 import { getEntitlements } from "@/lib/membership";
 import { buildMetadata } from "@/lib/metadata";
+import pkg from "../../../../../../package.json";
+import { NexyssCredit } from "@/components/NexyssCredit";
 import { ConsentForm, LanguageForm, ProfileForm, SignOutButton } from "@/components/app/AccountForms";
 import { ButtonLink } from "@/components/ui/Button";
 import { Alert, Badge } from "@/components/ui/Feedback";
@@ -80,6 +82,11 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
       <div>
         <SignOutButton />
       </div>
+
+      <footer className="space-y-1 pt-4 text-center text-[13px] text-muted">
+        <p translate="no">EIRWAY v{pkg.version}</p>
+        <NexyssCredit tone="light" />
+      </footer>
     </div>
   );
 }

@@ -37,7 +37,8 @@
     "privacy": "Privacy policy",
     "cookies": "Cookie policy",
     "disclaimer": "EIRWAY is a private company and is not a government service. We do not give legal or immigration advice and we do not promise visas, jobs or any specific outcome.",
-    "rights": "© {year}. All rights reserved."
+    "rights": "© {year}. All rights reserved.",
+    "logoAlt": "EIRWAY - Your way in Ireland."
   },
   "landing": {
     "hero": {
@@ -188,9 +189,15 @@
   },
   "legal": {
     "placeholder": "This document is a placeholder and will be published before launch.",
-    "terms": { "title": "Terms of use" },
-    "privacy": { "title": "Privacy policy" },
-    "cookies": { "title": "Cookie policy" }
+    "terms": {
+      "title": "Terms of use"
+    },
+    "privacy": {
+      "title": "Privacy policy"
+    },
+    "cookies": {
+      "title": "Cookie policy"
+    }
   },
   "leadForm": {
     "formLabel": "Join the early list",
@@ -432,5 +439,8 @@
       "title": "Consents",
       "marketing": "I would like to receive news and offers from EIRWAY by email."
     }
+  },
+  "credit": {
+    "developedBy": "Developed by"
   }
 }

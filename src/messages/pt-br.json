@@ -37,7 +37,8 @@
     "privacy": "Política de privacidade",
     "cookies": "Política de cookies",
     "disclaimer": "A EIRWAY é uma empresa privada e não é um serviço do governo. Não oferecemos aconselhamento jurídico ou de imigração e não prometemos vistos, empregos ou qualquer resultado específico.",
-    "rights": "© {year}. Todos os direitos reservados."
+    "rights": "© {year}. Todos os direitos reservados.",
+    "logoAlt": "EIRWAY - Seu caminho na Irlanda."
   },
   "landing": {
     "hero": {
@@ -188,9 +189,15 @@
   },
   "legal": {
     "placeholder": "Este documento é um marcador de posição e será publicado antes do lançamento.",
-    "terms": { "title": "Termos de uso" },
-    "privacy": { "title": "Política de privacidade" },
-    "cookies": { "title": "Política de cookies" }
+    "terms": {
+      "title": "Termos de uso"
+    },
+    "privacy": {
+      "title": "Política de privacidade"
+    },
+    "cookies": {
+      "title": "Política de cookies"
+    }
   },
   "leadForm": {
     "formLabel": "Entrar na lista de espera",
@@ -432,5 +439,8 @@
       "title": "Consentimentos",
       "marketing": "Quero receber novidades e ofertas da EIRWAY por e-mail."
     }
+  },
+  "credit": {
+    "developedBy": "Desenvolvido por"
   }
 }

@@ -48,7 +48,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     applicationName: "EIRWAY",
     manifest: "/manifest.webmanifest",
     icons: {
-      icon: [{ url: "/icons/favicon.ico", sizes: "any" }, { url: "/icons/favicon-32.png", type: "image/png", sizes: "32x32" }],
+      icon: [
+        { url: "/icons/favicon.ico", sizes: "any" },
+        { url: "/icons/favicon-16.png", type: "image/png", sizes: "16x16" },
+        { url: "/icons/favicon-32.png", type: "image/png", sizes: "32x32" },
+        { url: "/icons/favicon-48.png", type: "image/png", sizes: "48x48" },
+      ],
       apple: "/icons/apple-touch-icon.png",
     },
     appleWebApp: { capable: true, title: "EIRWAY", statusBarStyle: "default" },

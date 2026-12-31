@@ -64,7 +64,6 @@ const square = (size) => sharp(source).resize(size, size).png();
 await square(192).toFile(icons("icon-192.png"));
 await square(512).toFile(icons("icon-512.png"));
 await square(180).toFile(icons("apple-touch-icon.png"));
-await square(32).toFile(icons("favicon-32.png"));
 
 // Maskable: full-bleed background, artwork scaled into the central safe zone (20% margin each side).
 {
@@ -77,19 +76,39 @@ await square(32).toFile(icons("favicon-32.png"));
     .toFile(icons("icon-maskable-512.png"));
 }
 
-// favicon.ico (a single 48px PNG-compressed image, supported by all current browsers)
+// Favicon: the symbol without the clover on a TRANSPARENT background, cropped tight to the artwork so it
+// is as large as possible in the browser tab. (The PWA and apple-touch icons above keep the light background.)
 {
-  const png = await square(48).toBuffer();
-  const header = Buffer.alloc(22);
-  header.writeUInt16LE(0, 0); // reserved
+  const cropped = await sharp(brand("symbol-no-clover.png")).trim({ threshold: 10 }).png().toBuffer();
+  const favicon = (size) =>
+    sharp(cropped)
+      .resize(size, size, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .png()
+      .toBuffer();
+  const sizes = [16, 32, 48];
+  const pngs = [];
+  for (const size of sizes) {
+    const png = await favicon(size);
+    pngs.push(png);
+    writeFileSync(icons(`favicon-${size}.png`), png);
+  }
+  writeFileSync(icons("icon.png"), await favicon(192));
+
+  // favicon.ico holding the 16, 32 and 48 px PNG images
+  const header = Buffer.alloc(6 + 16 * sizes.length);
   header.writeUInt16LE(1, 2); // type: icon
-  header.writeUInt16LE(1, 4); // image count
-  header[6] = 48; // width
-  header[7] = 48; // height
-  header.writeUInt16LE(1, 10); // colour planes
-  header.writeUInt16LE(32, 12); // bits per pixel
-  header.writeUInt32LE(png.length, 14); // image size
-  header.writeUInt32LE(22, 18); // image offset
-  writeFileSync(icons("favicon.ico"), Buffer.concat([header, png]));
+  header.writeUInt16LE(sizes.length, 4); // image count
+  let offset = header.length;
+  sizes.forEach((size, i) => {
+    const entry = 6 + 16 * i;
+    header[entry] = size;
+    header[entry + 1] = size;
+    header.writeUInt16LE(1, entry + 4); // colour planes
+    header.writeUInt16LE(32, entry + 6); // bits per pixel
+    header.writeUInt32LE(pngs[i].length, entry + 8);
+    header.writeUInt32LE(offset, entry + 12);
+    offset += pngs[i].length;
+  });
+  writeFileSync(icons("favicon.ico"), Buffer.concat([header, ...pngs]));
 }
 console.log("icons written");

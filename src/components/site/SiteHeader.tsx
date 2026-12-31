@@ -17,12 +17,7 @@ export function SiteHeader() {
     <header className="relative z-40 border-b border-line bg-page/95 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link href="/" aria-label={t("homeLabel")} className="shrink-0">
-          <span className="sm:hidden">
-            <Logo symbol />
-          </span>
-          <span className="hidden sm:block">
-            <Logo />
-          </span>
+          <Logo />
         </Link>
         <nav aria-label={t("mainLabel")} className="hidden md:block">
           <ul className="flex items-center gap-1">

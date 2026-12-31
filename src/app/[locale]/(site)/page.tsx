@@ -35,12 +35,12 @@ function Landing() {
         <Container className="py-12 sm:py-20">
           <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
             <Image
-              src="/brand/symbol-light.png"
+              src="/brand/logo-full-light.png"
               alt=""
-              width={757}
-              height={598}
+              width={1079}
+              height={886}
               priority
-              className="order-first h-auto w-28 sm:w-36 lg:order-last lg:mx-auto lg:w-full lg:max-w-md"
+              className="order-first mx-auto h-auto w-[150px] lg:order-last lg:w-full lg:max-w-[400px]"
             />
             <div className="space-y-6">
               <p className="inline-block rounded-full bg-accent px-3 py-1 text-sm font-bold text-on-accent">{t("hero.badge")}</p>

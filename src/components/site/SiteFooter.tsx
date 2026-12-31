@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { LanguageSwitcher } from "../LanguageSwitcher";
+import { NexyssCredit } from "../NexyssCredit";
 
 export function SiteFooter() {
   const t = useTranslations("footer");
@@ -14,8 +15,7 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div className="space-y-4">
             {/* The tagline is part of the logo image. */}
-            <Image src="/brand/logo-full-light.png" alt="EIRWAY" width={1079} height={886} className="h-auto w-44 sm:hidden" />
-            <Image src="/brand/logo-horizontal-light.png" alt="EIRWAY" width={1810} height={368} className="hidden h-auto w-80 sm:block" />
+            <Image src="/brand/logo-full-light.png" alt={t("logoAlt")} width={1079} height={886} className="h-auto w-[130px] sm:w-[150px]" />
             <LanguageSwitcher onDark />
           </div>
           <nav aria-label={t("exploreLabel")}>
@@ -37,9 +37,12 @@ export function SiteFooter() {
           </nav>
         </div>
         <p className="mt-10 border-t border-on-deep-muted/30 pt-6 text-sm text-on-deep-muted">{t("disclaimer")}</p>
-        <p className="mt-3 text-sm text-on-deep-muted">
-          <span translate="no">EIRWAY</span> {t("rights", { year: new Date().getFullYear() })}
-        </p>
+        <div className="mt-3 flex flex-col gap-1 text-sm text-on-deep-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            <span translate="no">EIRWAY</span> {t("rights", { year: new Date().getFullYear() })}
+          </p>
+          <NexyssCredit tone="dark" />
+        </div>
       </div>
     </footer>
   );

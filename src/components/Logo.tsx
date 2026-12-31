@@ -1,18 +1,15 @@
 import Image from "next/image";
 
-/** Wordmark (dark surfaces use the light variant) or the symbol alone for tight spaces. */
-export function Logo({ onDark = false, symbol = false }: { onDark?: boolean; symbol?: boolean }) {
-  if (symbol) {
-    return <Image src="/brand/symbol-no-clover.png" alt="EIRWAY" width={626} height={566} priority className="h-9 w-auto max-w-none shrink-0" />;
-  }
+/** Header logo: the symbol with the clover (about 40px high on phones, 48px from the sm breakpoint). */
+export function Logo() {
   return (
     <Image
-      src={onDark ? "/brand/wordmark-light.png" : "/brand/wordmark.png"}
+      src="/brand/symbol.png"
       alt="EIRWAY"
-      width={1079}
-      height={192}
+      width={757}
+      height={598}
       priority
-      className="h-6 w-auto max-w-none shrink-0 sm:h-7"
+      className="h-10 w-auto max-w-none shrink-0 sm:h-12"
     />
   );
 }
