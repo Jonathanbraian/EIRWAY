@@ -22,7 +22,8 @@
     "journey": "My Journey",
     "ai": "AI",
     "profile": "Profile",
-    "account": "My account"
+    "account": "My account",
+    "notifications": "Notifications"
   },
   "language": {
     "label": "Language"
@@ -368,7 +369,19 @@
     "membership": "Your membership",
     "validUntil": "Valid until {date}",
     "modules": "Modules",
-    "seeAll": "See all"
+    "seeAll": "See all",
+    "stageOf": "Stage {current} of {total}",
+    "tasksDoneStage": "{done} of {total} tasks done this stage",
+    "nextUp": "Next up",
+    "urgent": "Urgent",
+    "openJourney": "Open My Journey",
+    "noTasks": "Tasks for this stage are coming soon.",
+    "progressLabel": "{percent}% complete",
+    "askAi": "Ask Eirway AI",
+    "askAiText": "Any question, in your language",
+    "quickAccess": "Quick access",
+    "thisWeekIn": "This week in {city}",
+    "seePlans": "See plans"
   },
   "membershipStatus": {
     "pending_payment": "Pending payment",
@@ -383,11 +396,21 @@
     "locked": "Locked",
     "soon": "Coming soon",
     "lockedText": "Not included in your current plan.",
-    "upgrade": "See plans"
+    "upgrade": "See plans",
+    "included": "Included",
+    "premium": "Premium",
+    "soonText": "This module is coming soon. We will let you know when it opens.",
+    "back": "Back to Explore"
   },
   "explore": {
     "title": "Explore",
-    "subtitle": "All the modules in one place."
+    "subtitle": "All the modules in one place.",
+    "searchLabel": "Search modules",
+    "searchPlaceholder": "Search modules",
+    "results": "{count, plural, one {# module found} other {# modules found}}",
+    "noResults": "No modules match your search.",
+    "journeyName": "My Journey",
+    "journeyText": "Your steps for each stage."
   },
   "journey": {
     "title": "My Journey",
@@ -396,7 +419,11 @@
     "youAreHere": "You are here",
     "goals": "Your goals",
     "soonTitle": "Your personal checklist is coming soon",
-    "soonText": "We are building tailored steps for each stage of your journey."
+    "soonText": "We are building tailored steps for each stage of your journey.",
+    "tasksDone": "{done} of {total} tasks done",
+    "saveError": "We could not save your change. Please try again.",
+    "askAiTitle": "Not sure what to do next?",
+    "askAiSub": "Ask Eirway AI in your language."
   },
   "aiPage": {
     "title": "Eirway AI",
@@ -479,5 +506,16 @@
   "testimonials": {
     "title": "What people say about EIRWAY",
     "ratingLabel": "{rating} out of 5"
+  },
+  "greeting": {
+    "hello": "Hello",
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening"
+  },
+  "journeyGroups": {
+    "documents": "Documents",
+    "money": "Money",
+    "daily_life": "Daily life"
   }
 }

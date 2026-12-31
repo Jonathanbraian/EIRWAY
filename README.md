@@ -35,6 +35,7 @@ Run the files in `supabase/migrations` in order, in the Supabase SQL editor:
 3. `0003_rls_policies.sql` - RLS on every table
 4. `0004_seed.sql` - 3 plans x 4 durations (price 0, inactive) and the feature catalogue
 5. `0005_feedback.sql` - customer feedback table, RLS and the public view `feedback_public`
+6. `0006_security_and_journey.sql` - security fixes (part 1a, already applied) and My Journey tasks (part 1b)
 
 Then in Supabase > Authentication: set **Site URL** to `NEXT_PUBLIC_SITE_URL` and add
 `<site url>/auth/callback` to **Redirect URLs** (also `http://localhost:3000/auth/callback` for dev).

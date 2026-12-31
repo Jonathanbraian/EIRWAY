@@ -1,15 +1,16 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { Locale } from "@/i18n/config";
-import { LOCALES } from "@/i18n/config";
+import { LOCALES, localized, type Locale } from "@/i18n/config";
 import { requireMember } from "@/lib/access";
-import { hasFeatureIn } from "@/lib/membership";
-import { MODULES } from "@/lib/modules";
-import { localized } from "@/i18n/config";
+import { getJourney, nextUp, progressOf } from "@/lib/journey";
 import { buildMetadata } from "@/lib/metadata";
-import { ModuleCard } from "@/components/app/ModuleCard";
-import { JourneyMark } from "@/components/ModuleImage";
-import { Badge } from "@/components/ui/Feedback";
+import { JOURNEY_STAGES } from "@/lib/types";
 import { Link } from "@/i18n/navigation";
+import { AskAiCard } from "@/components/app/AskAiCard";
+import { Greeting } from "@/components/app/Greeting";
+import { JourneyCard } from "@/components/app/JourneyCard";
+import { WeekEvents } from "@/components/app/WeekEvents";
+import { ModuleImage } from "@/components/ModuleImage";
+import { Badge } from "@/components/ui/Feedback";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
@@ -17,51 +18,86 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return buildMetadata({ locale, path: "/app", title: t("title"), description: t("title"), noIndex: true });
 }
 
+const QUICK_ACCESS = ["life", "english", "jobs", "home"] as const;
+
 export default async function DashboardPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
-  const { profile, entitlements } = await requireMember(locale);
+  const { user, profile, entitlements } = await requireMember(locale);
   const t = await getTranslations("dashboard");
   const tStatus = await getTranslations("membershipStatus");
-  const sub = entitlements.subscription!;
-  const firstName = profile?.full_name?.split(" ")[0];
-  const endDate = new Intl.DateTimeFormat(LOCALES[locale].intl, { dateStyle: "long" }).format(new Date(sub.ends_at));
+  const tStages = await getTranslations("journeyStages");
+  const tMod = await getTranslations("modules");
+
+  const stage = profile?.journey_stage ?? "arriving";
+  const tasks = await getJourney(user.id, stage);
+  const { done, total } = progressOf(tasks);
+  const next = nextUp(tasks).map((x) => ({ id: x.id, title: localized(x.title, locale), urgent: x.urgent }));
+  const sub = entitlements.subscription;
+  const firstName = profile?.full_name?.trim().split(/\s+/)[0] ?? null;
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center gap-4">
-        <JourneyMark className="size-12 shrink-0" />
-        <div>
-        <h1 className="text-3xl font-extrabold">{firstName ? t("welcomeName", { name: firstName }) : t("welcome")}</h1>
-        <p className="mt-2 text-muted">{t("subtitle")}</p>
-        </div>
-      </div>
+      <Greeting name={firstName} />
 
-      <section aria-labelledby="membership-heading" className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-deep p-5 text-on-deep">
-        <div>
-          <h2 id="membership-heading" className="text-sm font-semibold text-on-deep-muted">
-            {t("membership")}
-          </h2>
-          <p className="mt-1 text-xl font-bold">{localized(sub.planName, locale)}</p>
-          <p className="text-sm text-on-deep-muted">{t("validUntil", { date: endDate })}</p>
-        </div>
-        <Badge tone={sub.status === "active" ? "success" : "accent"}>{tStatus(sub.status)}</Badge>
-      </section>
+      <JourneyCard
+        variant="home"
+        stageIndex={JOURNEY_STAGES.indexOf(stage)}
+        stageCount={JOURNEY_STAGES.length}
+        stageName={tStages(stage)}
+        done={done}
+        total={total}
+        next={next}
+      />
 
-      <section aria-labelledby="modules-heading">
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 id="modules-heading" className="text-xl font-bold">
-            {t("modules")}
+      <AskAiCard variant="home" />
+
+      <section aria-labelledby="quick-heading">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 id="quick-heading" className="text-xl font-bold">
+            {t("quickAccess")}
           </h2>
-          <Link href="/app/explore" className="text-sm font-semibold text-action underline">
+          <Link href="/app/explore" className="inline-flex min-h-11 items-center text-sm font-semibold text-action underline">
             {t("seeAll")}
           </Link>
         </div>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {MODULES.map((m) => (
-            <ModuleCard key={m.key} moduleKey={m.key} state={hasFeatureIn(entitlements, m.feature) ? "soon" : "locked"} />
+        <ul className="grid grid-cols-4 gap-2">
+          {QUICK_ACCESS.map((key) => (
+            <li key={key}>
+              <Link
+                href={`/app/modules/${key}`}
+                className="flex h-full min-h-24 flex-col items-center justify-start gap-2 rounded-lg border border-line bg-surface px-1 py-3 text-center text-xs font-semibold hover:bg-soft"
+              >
+                <ModuleImage moduleKey={key} className="size-10" />
+                {tMod(`${key}.name`)}
+              </Link>
+            </li>
           ))}
         </ul>
+      </section>
+
+      {/* Hidden until there are real events to show. */}
+      <WeekEvents events={[]} city={profile?.city ?? null} />
+
+      <section aria-labelledby="membership-heading" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface p-4">
+        <div>
+          <h2 id="membership-heading" className="text-sm font-semibold text-muted">
+            {t("membership")}
+          </h2>
+          {sub ? (
+            <>
+              <p className="text-lg font-bold">{localized(sub.planName, locale)}</p>
+              <p className="text-sm text-muted">
+                {t("validUntil", { date: new Intl.DateTimeFormat(LOCALES[locale].intl, { dateStyle: "long" }).format(new Date(sub.ends_at)) })}
+              </p>
+            </>
+          ) : (
+            <Link href="/app/paywall" className="inline-flex min-h-11 items-center font-semibold text-action underline">
+              {t("seePlans")}
+            </Link>
+          )}
+        </div>
+        {sub && <Badge tone={sub.status === "active" ? "success" : "accent"}>{tStatus(sub.status)}</Badge>}
       </section>
     </div>
   );

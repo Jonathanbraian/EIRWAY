@@ -22,7 +22,8 @@
     "journey": "Mi Camino",
     "ai": "IA",
     "profile": "Perfil",
-    "account": "Mi cuenta"
+    "account": "Mi cuenta",
+    "notifications": "Notificaciones"
   },
   "language": {
     "label": "Idioma"
@@ -368,7 +369,19 @@
     "membership": "Tu membresía",
     "validUntil": "Válida hasta el {date}",
     "modules": "Módulos",
-    "seeAll": "Ver todos"
+    "seeAll": "Ver todos",
+    "stageOf": "Etapa {current} de {total}",
+    "tasksDoneStage": "{done} de {total} tareas hechas en esta etapa",
+    "nextUp": "A continuación",
+    "urgent": "Urgente",
+    "openJourney": "Abrir Mi Camino",
+    "noTasks": "Las tareas de esta etapa llegarán pronto.",
+    "progressLabel": "{percent}% completado",
+    "askAi": "Pregunta a Eirway AI",
+    "askAiText": "Cualquier duda, en tu idioma",
+    "quickAccess": "Acceso rápido",
+    "thisWeekIn": "Esta semana en {city}",
+    "seePlans": "Ver planes"
   },
   "membershipStatus": {
     "pending_payment": "Pago pendiente",
@@ -383,11 +396,21 @@
     "locked": "Bloqueado",
     "soon": "Próximamente",
     "lockedText": "No incluido en tu plan actual.",
-    "upgrade": "Ver planes"
+    "upgrade": "Ver planes",
+    "included": "Incluido",
+    "premium": "Premium",
+    "soonText": "Este módulo llegará pronto. Te avisaremos cuando abra.",
+    "back": "Volver a Explorar"
   },
   "explore": {
     "title": "Explorar",
-    "subtitle": "Todos los módulos en un solo lugar."
+    "subtitle": "Todos los módulos en un solo lugar.",
+    "searchLabel": "Buscar módulos",
+    "searchPlaceholder": "Buscar módulos",
+    "results": "{count, plural, one {# módulo encontrado} other {# módulos encontrados}}",
+    "noResults": "Ningún módulo coincide con tu búsqueda.",
+    "journeyName": "Mi Camino",
+    "journeyText": "Tus pasos para cada etapa."
   },
   "journey": {
     "title": "Mi Camino",
@@ -396,7 +419,11 @@
     "youAreHere": "Estás aquí",
     "goals": "Tus objetivos",
     "soonTitle": "Tu lista personal llega pronto",
-    "soonText": "Estamos creando pasos a medida para cada etapa de tu camino."
+    "soonText": "Estamos creando pasos a medida para cada etapa de tu camino.",
+    "tasksDone": "{done} de {total} tareas hechas",
+    "saveError": "No pudimos guardar el cambio. Inténtalo de nuevo.",
+    "askAiTitle": "¿No sabes qué hacer ahora?",
+    "askAiSub": "Pregunta a Eirway AI en tu idioma."
   },
   "aiPage": {
     "title": "Eirway AI",
@@ -479,5 +506,16 @@
   "testimonials": {
     "title": "Lo que dice la gente sobre EIRWAY",
     "ratingLabel": "{rating} de 5"
+  },
+  "greeting": {
+    "hello": "Hola",
+    "morning": "Buenos días",
+    "afternoon": "Buenas tardes",
+    "evening": "Buenas noches"
+  },
+  "journeyGroups": {
+    "documents": "Documentos",
+    "money": "Dinero",
+    "daily_life": "Día a día"
   }
 }

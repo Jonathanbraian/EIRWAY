@@ -12,4 +12,7 @@ export const MODULES = [
   { key: "events", feature: "events" },
 ] as const;
 
+/** Modules whose content is already built. The others show "Coming soon". */
+export const BUILT_MODULES: readonly ModuleKey[] = [];
+
 export type ModuleKey = (typeof MODULES)[number]["key"];

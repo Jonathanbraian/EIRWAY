@@ -3,7 +3,7 @@ import type { SVGProps } from "react";
 export type IconName =
   | "home" | "compass" | "route" | "sparkles" | "user" | "map" | "briefcase" | "book" | "search"
   | "building" | "calendar" | "lock" | "check" | "globe" | "menu" | "close" | "arrow" | "clock"
-  | "alert" | "shield" | "chat" | "puzzle";
+  | "alert" | "shield" | "chat" | "puzzle" | "bell" | "search2";
 
 const PATHS: Record<IconName, React.ReactNode> = {
   home: <><path d="M3 11.5 12 4l9 7.5" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></>,
@@ -27,6 +27,8 @@ const PATHS: Record<IconName, React.ReactNode> = {
   alert: <><path d="M12 3 2 20h20z" /><path d="M12 10v4M12 17.5v.01" /></>,
   shield: <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z" />,
   chat: <path d="M4 5h16v11H9l-5 4z" />,
+  bell: <><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7" /><path d="M10 20a2 2 0 0 0 4 0" /></>,
+  search2: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
   puzzle: <path d="M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v6H4v-4h2a2 2 0 1 0 0-4H4V6h6z" />,
 };
 
